@@ -1,0 +1,68 @@
+:root{
+  --tinta:#10202f; --texto:#24384a; --suave:#566b7d; --papel:#f6f1e7; --areia:#e9dfcc;
+  --telha:#c8481c; --telha-escura:#a53812; --mar:#1f6f9f;
+  --titulo:"Bahnschrift","DIN Alternate","Roboto Condensed","Arial Narrow",Arial,sans-serif;
+  --corpo:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--texto);font:1.0625rem/1.65 var(--corpo)}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--mar)}
+a:focus-visible{outline:3px solid var(--mar);outline-offset:3px}
+h1,h2,h3{font-family:var(--titulo);font-stretch:condensed;color:var(--tinta);line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.6rem,6vw,4.3rem);font-weight:700}
+h2{font-size:clamp(1.8rem,4vw,2.7rem);font-weight:700}
+h3{font-size:1.35rem;font-weight:600}
+p{margin:.7rem 0 0;max-width:62ch}
+.faixa{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+
+.topo{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1rem 0}
+.marca{display:flex;align-items:center;gap:.65rem;font:700 1.45rem var(--titulo);color:var(--tinta);text-decoration:none}
+.marca img{width:44px;height:44px;border-radius:8px}
+.topo nav{display:flex;gap:1.4rem;flex-wrap:wrap}
+.topo nav a{color:var(--texto);text-decoration:none;padding:.35rem 0}
+.topo nav a:hover{color:var(--telha)}
+
+.abertura{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2.5rem;align-items:center;padding:2rem 0 4.5rem}
+.abertura img{border-radius:6px}
+.botao{display:inline-block;margin-top:1.6rem;background:var(--telha);color:#fff;text-decoration:none;font:600 1.25rem var(--titulo);padding:.85rem 1.7rem;border-radius:6px}
+.botao:hover{background:var(--telha-escura)}
+.nota{font-size:.95rem;color:var(--suave)}
+
+section{padding:4rem 0}
+.areia{background:var(--areia)}
+.modos{margin:2rem 0 0;border-top:2px solid var(--tinta)}
+.modos div{display:grid;grid-template-columns:14rem 1fr;gap:.4rem 2rem;padding:1.1rem 0;border-bottom:1px solid #cdbfa4}
+.modos dt{font:600 1.35rem/1.3 var(--titulo);color:var(--tinta)}
+.modos dd{margin:0;max-width:60ch}
+
+.mapa{display:grid;grid-template-columns:7fr 5fr;gap:1rem;margin-top:2rem}
+.mapa figure{margin:0}
+.mapa img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.mapa .lado{display:grid;gap:1rem}
+.outros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;margin-top:3rem}
+.outros img{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:6px;margin-bottom:1rem}
+
+ol.passos{margin:2rem 0 0;padding:0;list-style:none;counter-reset:p;display:grid;gap:1.4rem;max-width:46rem}
+.passos li{counter-increment:p;display:grid;grid-template-columns:3rem 1fr}
+.passos li::before{content:counter(p);font:700 2.1rem/1 var(--titulo);color:var(--telha)}
+.passos p{margin-top:.25rem}
+
+footer{background:var(--tinta);color:#c9d6e0;padding:2.5rem 0;font-size:.95rem}
+footer a{color:#fff}
+footer p{max-width:75ch}
+
+.documento{max-width:46rem;padding:1.5rem 0 5rem}
+.documento h1{font-size:clamp(2.2rem,5vw,3.2rem)}
+.documento h2{font-size:1.6rem;margin-top:2.6rem}
+.documento ul{padding-left:1.2rem;margin:.7rem 0 0}
+.documento li{margin-top:.45rem}
+
+@media (max-width:760px){
+  .abertura,.mapa,.outros{grid-template-columns:minmax(0,1fr)}
+  .abertura{padding-bottom:3rem;gap:1.8rem}
+  .modos div{grid-template-columns:1fr}
+  section{padding:3rem 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
