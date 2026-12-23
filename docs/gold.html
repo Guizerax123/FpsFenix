@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Comprar GOLD, FpsFenix</title>
+<link rel="icon" href="img/logo-128.png">
+<link rel="stylesheet" href="estilo.css?v=5">
+<style>
+.loja{padding:clamp(2rem,5vw,4rem) 0 5rem}
+.loja h1{font-size:clamp(2.4rem,6vw,4.2rem)}
+.pacotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;border:0;padding:0;margin:2rem 0}
+.pacotes label{position:relative;background:var(--painel);border-top:4px solid var(--ouro);padding:1.5rem 1rem;text-align:center;cursor:pointer}
+.pacotes input{position:absolute;opacity:0}
+.pacotes label:has(:checked){background:var(--ouro);color:#1a0a02}
+.pacotes label:has(:focus-visible){outline:3px solid var(--claro);outline-offset:3px}
+.pacotes b{display:block;font:italic 700 2.5rem/1 var(--titulo);color:var(--ouro)}
+.pacotes label:has(:checked) b{color:#1a0a02}
+.pacotes span{display:block;font-weight:600;margin-top:.5rem}
+.campo{display:block;max-width:440px;margin-bottom:1.5rem;font-weight:600;color:var(--claro)}
+.campo input,.codigo{display:block;width:100%;margin-top:.4rem;padding:.85rem 1rem;background:var(--painel);color:var(--claro);border:1px solid #4a5877;font:1rem/1.4 var(--corpo)}
+.codigo{font-family:Consolas,monospace;height:6.5rem;resize:none;word-break:break-all}
+button.botao{border:0;cursor:pointer;font-size:1.4rem}
+button.botao:disabled{filter:grayscale(1);cursor:default}
+.pix{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:2rem;align-items:start;margin-top:2rem}
+.pix img{background:#fff;padding:12px;width:100%}
+[hidden]{display:none!important}
+.aviso{min-height:1.6em;color:var(--ouro);font-weight:600}
+@media(max-width:640px){.pix{grid-template-columns:1fr}.pix img{max-width:260px}}
+</style>
+</head>
+<body>
+<header class="faixa topo"><a class="marca" href="index.html"><img src="img/logo-128.png" alt="">FpsFenix</a></header>
+<main class="faixa loja">
+  <h1 id="titulo">Comprar GOLD</h1>
+  <form id="pedido">
+    <p id="conta"></p>
+    <fieldset class="pacotes" id="pacotes"><legend class="campo">Escolha o pacote</legend></fieldset>
+    <label class="campo">Seu e-mail, para o recibo do Mercado Pago<input id="email" type="email" autocomplete="email" maxlength="120" required></label>
+    <button class="botao" id="gerar">Gerar Pix</button>
+  </form>
+  <section id="pagar" class="pix" hidden style="padding:0">
+    <img id="qr" alt="QR Code do Pix">
+    <div><h2 id="valor"></h2><p>Leia o QR Code no aplicativo do banco ou copie o código. Deixe esta página aberta: ela avisa quando o Pix cair.</p>
+    <textarea class="codigo" id="copia" readonly aria-label="Pix copia e cola"></textarea><p><button class="botao" data-copia="copia">Copiar Pix</button></p></div>
+  </section>
+  <section id="pronto" hidden style="padding:0">
+    <p>Pagamento confirmado. Copie o código e cole no jogo em Loja, GOLD, RECEBER PRESENTE. Ele só vale na sua conta.</p>
+    <textarea class="codigo" id="codigo" readonly aria-label="Código do GOLD"></textarea><p><button class="botao" data-copia="codigo">Copiar código</button></p><p><a href="" id="mais">Comprar mais GOLD</a></p>
+  </section>
+  <p class="aviso" id="aviso" role="status"></p>
+</main>
+<script>
+const SERVIDOR='https://fpsfenix-loja.fpsfenix.workers.dev'; // endereço do servidor; vazio deixa a loja fechada
+const PACOTES={500:5,1000:9,2000:18,5000:40,10000:75},$=i=>document.getElementById(i),fala=t=>$('aviso').textContent=t,mil=n=>n.toLocaleString('pt-BR');
+const jogador=(location.hash.slice(1).toUpperCase().match(/^[0-9A-F]{20}$/)||[''])[0];let pedido=crypto.randomUUID(),vez=0;
+for(const g in PACOTES){const l=document.createElement('label'),i=document.createElement('input'),b=document.createElement('b'),s=document.createElement('span');i.type='radio';i.name='gold';i.value=g;i.checked=g==2000;b.textContent=mil(+g);s.textContent='R$ '+PACOTES[g]+',00';l.append(i,b,s);$('pacotes').append(l);}
+$('pacotes').onchange=()=>pedido=crypto.randomUUID();
+$('conta').textContent=jogador?'Conta do jogo: '+jogador.match(/.{4}/g).join(' '):'Abra esta página pelo botão COMPRAR do jogo, para o GOLD ir para a sua conta.';
+if(!SERVIDOR){$('gerar').disabled=true;fala('A loja ainda não abriu. Nada será cobrado.');}else if(!jogador)$('gerar').disabled=true;
+const pede=async(c,o)=>{const r=await fetch(SERVIDOR+c,o),j=await r.json();if(!r.ok)throw Error(j.erro);return j;};
+const guarda=v=>{try{v?localStorage.setItem('pix-'+jogador,v):localStorage.removeItem('pix-'+jogador);}catch{}};
+async function espera(id){
+  const eu=++vez;for(let n=0;eu===vez;n++){
+    try{const j=await pede('/pix/'+id);
+      if(j.estado==='pago'){$('pedido').hidden=$('pagar').hidden=true;$('pronto').hidden=false;$('titulo').textContent=mil(j.gold)+' GOLD';$('codigo').value=j.codigo;fala('');return;}
+      if(j.estado==='cancelado'){guarda('');$('pagar').hidden=true;$('pedido').hidden=false;pedido=crypto.randomUUID();fala('Este Pix venceu ou foi cancelado. Gere outro.');return;}
+      fala('Esperando o pagamento.');
+    }catch(e){fala('Sem conexão com a loja. Tentando de novo.');}
+    await new Promise(r=>setTimeout(r,n<60?4000:15000));
+  }
+}
+$('pedido').onsubmit=async e=>{e.preventDefault();const g=+new FormData($('pedido')).get('gold');$('gerar').disabled=true;fala('Gerando o Pix.');
+  try{const j=await pede('/pix',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jogador,gold:g,email:$('email').value,pedido})});
+    guarda(j.id);$('qr').src='data:image/png;base64,'+j.imagem;$('copia').value=j.copia;$('valor').textContent='R$ '+PACOTES[g]+',00 por '+mil(g)+' GOLD';$('pedido').hidden=true;$('pagar').hidden=false;espera(j.id);
+  }catch(x){fala(x.message||'Sem conexão com a loja. Nada foi cobrado.');}$('gerar').disabled=false;};
+document.onclick=async e=>{const c=e.target.dataset?.copia;if(!c)return;$(c).select();try{await navigator.clipboard.writeText($(c).value);}catch{document.execCommand('copy');}fala('Copiado.');};
+$('mais').onclick=e=>{e.preventDefault();guarda('');location.reload();};
+// Quem fechou a página depois de pagar volta aqui e recebe o código.
+let velho='';try{velho=localStorage.getItem('pix-'+jogador)||'';}catch{}if(SERVIDOR&&jogador&&/^ORD[0-9A-Z]+$/.test(velho))espera(velho);
+</script>
+</body>
+</html>
