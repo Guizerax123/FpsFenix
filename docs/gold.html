@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Comprar GOLD, FpsFenix</title>
 <link rel="icon" href="img/logo-128.png">
-<link rel="stylesheet" href="estilo.css?v=5">
+<link rel="stylesheet" href="estilo.css?v=6">
 <style>
 .loja{padding:clamp(2rem,5vw,4rem) 0 5rem}
 .loja h1{font-size:clamp(2.4rem,6vw,4.2rem)}
@@ -37,6 +37,16 @@ button.botao:disabled{filter:grayscale(1);cursor:default}
   <h1 id="titulo">Comprar GOLD</h1>
   <form id="pedido">
     <p id="conta"></p>
+    <div id="sem" hidden>
+      <p>O GOLD vai para a sua conta do jogo, então a primeira compra começa por ele:</p>
+      <ol class="passos">
+        <li><h3>Entre na conta</h3><p>No jogo, abra Carreira, Conta e nome, e entre com a conta da Epic.</p></li>
+        <li><h3>Escolha o pacote</h3><p>Vá em Loja, GOLD e clique em Comprar. Esta página abre com a sua conta.</p></li>
+        <li><h3>Pague com Pix</h3><p>Copie o código que aparecer aqui e cole no jogo, em Receber presente.</p></li>
+      </ol>
+      <p class="nota">O login da Epic ainda está em aprovação e pode não funcionar para todos. Se não conseguir entrar, espere a liberação para comprar.</p>
+      <p class="acao"><a class="botao" href="https://github.com/Guizerax123/FpsFenix/releases/latest/download/FpsFenix-Tripo.zip">Baixar o jogo</a></p>
+    </div>
     <fieldset class="pacotes" id="pacotes"><legend class="campo">Escolha o pacote</legend></fieldset>
     <label class="campo">Seu e-mail, para o recibo do Mercado Pago<input id="email" type="email" autocomplete="email" maxlength="120" required></label>
     <button class="botao" id="gerar">Gerar Pix</button>
@@ -55,11 +65,14 @@ button.botao:disabled{filter:grayscale(1);cursor:default}
 <script>
 const SERVIDOR='https://fpsfenix-loja.fpsfenix.workers.dev'; // endereço do servidor; vazio deixa a loja fechada
 const PACOTES={500:5,1000:9,2000:18,5000:40,10000:75},$=i=>document.getElementById(i),fala=t=>$('aviso').textContent=t,mil=n=>n.toLocaleString('pt-BR');
-const jogador=(location.hash.slice(1).toUpperCase().match(/^[0-9A-F]{20}$/)||[''])[0];let pedido=crypto.randomUUID(),vez=0;
+const veio=(location.hash.slice(1).toUpperCase().match(/^[0-9A-F]{20}$/)||[''])[0];let jogador=veio;
+// Quem já abriu a página pelo jogo neste navegador pode voltar direto pelo site.
+try{if(veio)localStorage.setItem('conta',veio);else jogador=(localStorage.getItem('conta')||'').match(/^[0-9A-F]{20}$/)?.[0]||'';}catch{}
+let pedido=crypto.randomUUID(),vez=0;
 for(const g in PACOTES){const l=document.createElement('label'),i=document.createElement('input'),b=document.createElement('b'),s=document.createElement('span');i.type='radio';i.name='gold';i.value=g;i.checked=g==(PACOTES[new URLSearchParams(location.search).get('p')]?new URLSearchParams(location.search).get('p'):2000);b.textContent=mil(+g);s.textContent='R$ '+PACOTES[g]+',00';l.append(i,b,s);$('pacotes').append(l);}
 $('pacotes').onchange=()=>pedido=crypto.randomUUID();
-$('conta').textContent=jogador?'Conta do jogo: '+jogador.match(/.{4}/g).join(' '):'Abra esta página pelo botão COMPRAR do jogo, para o GOLD ir para a sua conta.';
-if(!SERVIDOR){$('gerar').disabled=true;fala('A loja ainda não abriu. Nada será cobrado.');}else if(!jogador)$('gerar').disabled=true;
+$('conta').textContent=jogador?'Conta do jogo: '+jogador.match(/.{4}/g).join(' ')+(veio?'':'. É a última que abriu esta página aqui. Se não for a sua, use o botão COMPRAR do jogo.'):'';
+if(!SERVIDOR){$('gerar').disabled=true;fala('A loja ainda não abriu. Nada será cobrado.');}else if(!jogador){$('sem').hidden=false;$('pacotes').disabled=true;$('pacotes').firstElementChild.textContent='Pacotes';$('pacotes').querySelector(':checked').checked=false;for(const x of $('pedido').querySelectorAll('label.campo,#gerar'))x.hidden=true;}
 const pede=async(c,o)=>{const r=await fetch(SERVIDOR+c,o),j=await r.json();if(!r.ok)throw Error(j.erro);return j;};
 const guarda=v=>{try{v?localStorage.setItem('pix-'+jogador,v):localStorage.removeItem('pix-'+jogador);}catch{}};
 async function espera(id){
