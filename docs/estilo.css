@@ -68,7 +68,7 @@ main #mapas{padding-top:0}
 .baia{min-height:min(88vh,50rem);display:flex;align-items:flex-end;padding-bottom:clamp(2rem,5vw,4rem);background:linear-gradient(0deg,var(--noite) 2%,rgba(9,12,20,.72) 26%,transparent 62%),url(img/baia-azul.webp) center/cover}
 .baia h2{font-size:clamp(3.2rem,10vw,8rem)}
 .baia p{font-size:1.2rem;color:#e6ebf3}
-.mapas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
+.mapas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8rem 1.4rem}
 .mapas figure{margin:0}
 .mapas img{width:100%;aspect-ratio:8/5;object-fit:cover}
 .mapas figcaption{padding-top:.9rem}
