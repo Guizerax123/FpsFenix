@@ -17,13 +17,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/logo-128.png">
 <link rel="preload" href="img/titulo.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=6">
+<link rel="stylesheet" href="estilo.css?v=7">
 </head>
 <body class="inicio">
 <div class="heroi">
   <header class="faixa topo">
     <a class="marca" href="index.html"><img src="img/logo-128.png" alt="" width="44" height="44">FpsFenix</a>
-    <nav aria-label="Principal"><a href="#modos">Modos</a><a href="#skins">Skins</a><a href="#mapas">Mapas</a><a href="#ranking">Ranking</a><a href="#instalar">Como instalar</a><a class="ouro" href="gold.html">Comprar GOLD</a></nav>
+    <nav aria-label="Principal"><a href="#trailer">Trailer</a><a href="#modos">Modos</a><a href="#skins">Skins</a><a href="#mapas">Mapas</a><a href="#ranking">Ranking</a><a href="#instalar">Como instalar</a><a class="ouro" href="gold.html">Comprar GOLD</a></nav>
   </header>
   <canvas id="brasas" aria-hidden="true"></canvas>
   <div class="faixa chamada">
@@ -35,6 +35,11 @@
 </div>
 
 <main>
+<section id="trailer"><div class="faixa">
+  <h2>Veja o trailer</h2>
+  <p>O jogo está em beta test: já dá para baixar e jogar, e ele muda a cada atualização.</p>
+  <div class="video"><a href="https://www.youtube.com/watch?v=smZLHf0Hsog"><img src="img/trailer.webp" width="1280" height="720" loading="lazy" alt="Capa do trailer do FpsFenix, com o rifle KA47 azul de raios"><span class="tocar">Assistir ao trailer</span></a></div>
+</div></section>
 <section id="modos"><div class="faixa">
   <h2>Escolha sua partida</h2>
   <div class="modos">
@@ -117,6 +122,11 @@
     new ResizeObserver(medir).observe(tela);medir();requestAnimationFrame(passo);
     new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!vivo){vivo=true;requestAnimationFrame(passo)}else vivo=v}).observe(tela);
   }
+}
+{
+  // O vídeo do YouTube só é carregado quando a pessoa clica.
+  const v=document.querySelector('.video a');
+  v.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/smZLHf0Hsog?autoplay=1&rel=0';f.title='Trailer do FpsFenix';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';v.replaceWith(f);f.focus()});
 }
 </script>
 </body>
