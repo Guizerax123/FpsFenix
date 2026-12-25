@@ -124,3 +124,20 @@ footer p{max-width:75ch}
 .video a:hover .tocar{background:var(--claro)}
 .video a:focus-visible{outline:3px solid var(--ouro);outline-offset:-3px}
 @media(max-width:640px){.video .tocar{right:.6rem;bottom:.6rem;font-size:.85rem;padding:.75em 1.1em;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}}
+
+/* Computador e celular */
+.baixar{list-style:none;margin:2rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:1.1rem 1.4rem}
+.baixar .botao{display:block;font-size:1.5rem;padding:1.15rem 2.1rem;text-align:center}
+.baixar span{display:block;margin-top:.55rem;padding-left:.3rem;color:#e6ebf3}
+.droide .cel{order:-1}
+.onde{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem clamp(2rem,5vw,4.5rem);margin-top:2.6rem}
+.onde>div{display:flex;flex-direction:column}
+.onde h3{font-size:2.1rem;color:var(--ouro)}
+.onde h4{font:italic 700 1.55rem/1.1 var(--titulo);color:var(--claro);margin:0}
+.onde .passos{grid-template-columns:minmax(0,1fr);gap:1.5rem;margin-top:1.6rem}
+.onde .passos li{display:grid;grid-template-columns:3.6rem minmax(0,1fr)}
+.onde .passos li::before{font-size:3.4rem;grid-row:span 2;margin:0}
+.onde .acao{margin-top:auto;padding-top:2rem}
+.cel .passos li::before{color:var(--ouro)}
+@media (max-width:900px){.onde{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.baixar li{width:100%}}

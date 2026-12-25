@@ -3,21 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FpsFenix, jogo de tiro em equipe grátis para Windows</title>
-<meta name="description" content="FpsFenix é um jogo de tiro em primeira pessoa, grátis para Windows, com partidas em equipe, ranking, skins e a Fenix League.">
+<title>FpsFenix, jogo de tiro em equipe grátis para Windows e Android</title>
+<meta name="description" content="FpsFenix é um jogo de tiro em primeira pessoa, grátis para Windows e Android, com partidas em equipe, ranking, skins e a Fenix League.">
 <meta name="theme-color" content="#090c14">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://fpsfenix.com.br/">
 <meta property="og:title" content="FpsFenix">
-<meta property="og:description" content="Jogo de tiro em equipe, grátis para Windows. Chame os amigos.">
+<meta property="og:description" content="Jogo de tiro em equipe, grátis para Windows e Android. Chame os amigos.">
 <meta property="og:image" content="https://fpsfenix.com.br/img/capa.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/logo-128.png">
 <link rel="preload" href="img/titulo.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=7">
+<link rel="stylesheet" href="estilo.css?v=8">
+<script>if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add("droide")</script>
 </head>
 <body class="inicio">
 <div class="heroi">
@@ -29,7 +30,10 @@
   <div class="faixa chamada">
     <h1>Chame os amigos e defenda o ponto</h1>
     <p>Tiro em primeira pessoa, em equipe, pela internet ou contra bots. Cada arma tem seu recuo, cada rodada tem sua economia.</p>
-    <p class="acao"><a class="botao" href="https://github.com/Guizerax123/FpsFenix/releases/latest/download/FpsFenix-Tripo.zip">Baixar grátis</a><span>Para Windows. Cerca de 950 MB.</span></p>
+    <ul class="baixar">
+      <li class="pc"><a class="botao" href="https://github.com/Guizerax123/FpsFenix/releases/latest/download/FpsFenix-Tripo.zip">Baixar para Windows</a><span>Grátis. Cerca de 1 GB.</span></li>
+      <li class="cel"><a class="botao claro" href="https://github.com/Guizerax123/FpsFenix/releases/download/android/FpsFenix-Android.apk">Baixar para Android</a><span>Grátis, em fase de teste. 871 MB.</span></li>
+    </ul>
   </div>
   <img class="arma" src="img/ka47-fenix.webp?v=2" width="1446" height="526" alt="Rifle KA47 com a skin lendária Fênix, pintada com penas vermelhas e douradas">
 </div>
@@ -96,12 +100,27 @@
 
 <section id="instalar"><div class="faixa">
   <h2>Do download à primeira partida</h2>
-  <ol class="passos">
-    <li><h3>Baixe e extraia</h3><p>Quando o download terminar, clique com o botão direito no arquivo e escolha Extrair tudo.</p></li>
-    <li><h3>Abra o FpsFenix</h3><p>O Windows pode mostrar um aviso, porque o programa ainda não tem assinatura digital.</p></li>
-    <li><h3>Escolha seu nome e jogue</h3><p>Não precisa de conta. Para jogar com um amigo, crie uma sala e mande o código para ele.</p></li>
-  </ol>
-  <p class="acao"><a class="botao" href="https://github.com/Guizerax123/FpsFenix/releases/latest/download/FpsFenix-Tripo.zip">Baixar grátis</a><span>Depois, o próprio jogo avisa quando sai versão nova.</span></p>
+  <div class="onde">
+  <div class="pc">
+    <h3>No computador</h3>
+    <ol class="passos">
+      <li><h4>Baixe e extraia</h4><p>Quando o download terminar, clique com o botão direito no arquivo e escolha Extrair tudo.</p></li>
+      <li><h4>Abra o FpsFenix</h4><p>O Windows pode mostrar um aviso, porque o programa ainda não tem assinatura digital.</p></li>
+      <li><h4>Escolha seu nome e jogue</h4><p>Não precisa de conta. Para jogar com um amigo, crie uma sala e mande o código para ele.</p></li>
+    </ol>
+    <p class="acao"><a class="botao" href="https://github.com/Guizerax123/FpsFenix/releases/latest/download/FpsFenix-Tripo.zip">Baixar para Windows</a></p>
+  </div>
+  <div class="cel" id="android">
+    <h3>No celular Android</h3>
+    <ol class="passos">
+      <li><h4>Baixe pelo celular</h4><p>Precisa de Android 10 ou mais novo e uns 2,5 GB livres. Ainda não tem versão para iPhone.</p></li>
+      <li><h4>Permita e instale</h4><p>Abra o arquivo baixado. O Android pede permissão, porque o jogo ainda não está na Play Store. Em celulares Samsung, talvez seja preciso desligar o Bloqueador automático e ligar de novo depois.</p></li>
+      <li><h4>Escolha seu nome e jogue</h4><p>Contra bots ou pela internet, com botões na tela que você ajusta do seu jeito. Para jogar online, todos precisam ter a mesma versão.</p></li>
+    </ol>
+    <p class="acao"><a class="botao claro" href="https://github.com/Guizerax123/FpsFenix/releases/download/android/FpsFenix-Android.apk">Baixar para Android</a></p>
+  </div>
+  </div>
+  <p class="nota">Depois de instalado, o próprio jogo avisa quando sai versão nova.</p>
   <p class="nota">O login com e-mail, feito na página da Epic Games, ainda não está aberto para todos: falta a aprovação da Epic. Você joga normalmente sem ele.</p>
 </div></section>
 </main>
