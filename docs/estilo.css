@@ -130,6 +130,8 @@ footer p{max-width:75ch}
 .baixar .botao{display:block;font-size:1.5rem;padding:1.15rem 2.1rem;text-align:center}
 .baixar span{display:block;margin-top:.55rem;padding-left:.3rem;color:#e6ebf3}
 .droide .cel{order:-1}
+.aviso{display:none;max-width:34rem;margin:1.4rem 0 0;padding:.9rem 1.1rem;border-left:4px solid var(--ouro);background:var(--painel);color:var(--claro)}
+.droide.dentro .so-dentro,.maca .so-maca{display:block}
 .onde{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem clamp(2rem,5vw,4.5rem);margin-top:2.6rem}
 .onde>div{display:flex;flex-direction:column}
 .onde h3{font-size:2.1rem;color:var(--ouro)}
