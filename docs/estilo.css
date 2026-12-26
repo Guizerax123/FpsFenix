@@ -141,3 +141,7 @@ footer p{max-width:75ch}
 .cel .passos li::before{color:var(--ouro)}
 @media (max-width:900px){.onde{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:480px){.baixar li{width:100%}}
+
+/* Discord */
+#discord{background:linear-gradient(90deg,rgba(9,12,20,.95),rgba(9,12,20,.7) 55%,rgba(9,12,20,.35)),url(img/coliseu-fenix.webp) center/cover}
+#discord p{color:#e6ebf3}
