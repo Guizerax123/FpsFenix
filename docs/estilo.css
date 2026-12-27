@@ -147,3 +147,32 @@ footer p{max-width:75ch}
 /* Discord */
 #discord{background:linear-gradient(90deg,rgba(9,12,20,.95),rgba(9,12,20,.7) 55%,rgba(9,12,20,.35)),url(img/coliseu-fenix.webp) center/cover}
 #discord p{color:#e6ebf3}
+
+/* Caminho até o download */
+.chamada h1{max-width:14ch}
+.so-maca:not(.aviso),.aqui{display:none}
+.maca .so-maca:not(.aviso){display:block}
+button.botao{border:0;cursor:pointer}
+.droide.dentro .aqui{display:inline-block;padding:.7rem .3rem}
+.agora{max-width:36rem;margin-top:1.4rem;padding:1.2rem 1.3rem;background:var(--painel);border-left:4px solid var(--ouro)}
+.agora h2{font-size:1.6rem;text-transform:none}
+.agora ol{margin:.8rem 0 0;padding-left:1.4rem}
+.agora li{margin-top:.5rem;color:var(--claro)}
+.chamada .agora p{font-size:1rem}
+[hidden]{display:none!important}
+/* No Android o botão do Android é o principal, e o do Windows vira um link. */
+.droide .baixar li{width:100%}
+.droide .baixar .pc .botao{display:inline;padding:0;font:600 1rem/1.5 var(--corpo);text-transform:none;text-decoration:underline;color:var(--ouro);background:none;clip-path:none}
+.droide .baixar .pc span{display:none}
+.maca .baixar{display:none}
+.grudado{position:fixed;z-index:9;left:0;right:0;bottom:0;width:100%;text-align:center;font-size:1.4rem;padding:1.1rem 1rem calc(1.1rem + env(safe-area-inset-bottom));clip-path:none;box-shadow:0 -10px 24px rgba(0,0,0,.5)}
+.droide footer{padding-bottom:6rem}
+@media (max-width:640px){
+  .topo{padding:.7rem 0}
+  .topo nav .mais{display:none}
+  .chamada{padding-top:1rem}
+  .chamada h1{font-size:clamp(2.1rem,10.4vw,2.9rem)}
+  .chamada p{font-size:1.08rem;line-height:1.45}
+  .baixar{margin-top:1.3rem}
+}
+@media (min-width:641px){.baixar .cel{max-width:18.5rem}.baixar .botao{white-space:nowrap}.chamada>p:not(.aviso){max-width:29rem}}
