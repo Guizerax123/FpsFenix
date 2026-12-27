@@ -17,25 +17,43 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/logo-128.png">
 <link rel="preload" href="img/titulo.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=10">
+<link rel="stylesheet" href="estilo.css?v=11">
 <script>(function(u,c){if(/Android/i.test(u))c.add("droide");if(/iPhone|iPad|iPod/i.test(u))c.add("maca");if(/FBAN|FBAV|FB_IAB|Instagram|musical_ly|BytedanceWebview/i.test(u))c.add("dentro")})(navigator.userAgent,document.documentElement.classList)</script>
 </head>
 <body class="inicio">
 <div class="heroi">
   <header class="faixa topo">
     <a class="marca" href="index.html"><img src="img/logo-128.png" alt="" width="44" height="44">FpsFenix</a>
-    <nav aria-label="Principal"><a href="#trailer">Trailer</a><a href="#modos">Modos</a><a href="#skins">Skins</a><a href="#mapas">Mapas</a><a href="#ranking">Ranking</a><a href="#instalar">Como instalar</a><a href="https://discord.gg/hVUhNYSJ3N">Discord</a><a class="ouro" href="gold.html">Comprar GOLD</a></nav>
+    <nav aria-label="Principal"><a class="mais" href="#trailer">Trailer</a><a class="mais" href="#modos">Modos</a><a class="mais" href="#skins">Skins</a><a class="mais" href="#mapas">Mapas</a><a class="mais" href="#ranking">Ranking</a><a href="#instalar">Como instalar</a><a href="https://discord.gg/hVUhNYSJ3N">Discord</a><a class="ouro" href="gold.html">Comprar GOLD</a></nav>
   </header>
   <canvas id="brasas" aria-hidden="true"></canvas>
   <div class="faixa chamada">
-    <h1>Chame os amigos e defenda o ponto</h1>
-    <p>Tiro em primeira pessoa, em equipe, pela internet ou contra bots. Cada arma tem seu recuo, cada rodada tem sua economia.</p>
-    <p class="aviso so-dentro">Você abriu o site dentro de um aplicativo, e o download pode falhar aqui. Toque nos três pontinhos no alto da tela e escolha abrir no navegador.</p>
+    <h1>Jogo de tiro grátis para jogar com os amigos</h1>
+    <p>Partidas online ou contra bots. Quem está no celular joga com quem está no computador.</p>
+    <p class="aviso so-dentro">Você está dentro de um aplicativo, e o download pode falhar aqui. Se o botão não abrir o navegador, toque nos três pontinhos no alto da tela e escolha abrir no navegador.</p>
     <p class="aviso so-maca">Ainda não tem versão para iPhone. Você pode jogar no computador ou em um celular Android.</p>
+    <p class="so-maca"><button class="botao claro" id="mandar" type="button">Mandar o link</button></p>
     <ul class="baixar">
       <li class="pc"><a class="botao" href="https://github.com/Guizerax123/FpsFenix/releases/latest/download/FpsFenix-Tripo.zip">Baixar para Windows</a><span>Grátis. Cerca de 1 GB.</span></li>
-      <li class="cel"><a class="botao claro" href="https://github.com/Guizerax123/FpsFenix/releases/download/android/FpsFenix-Android.apk">Baixar para Android</a><span>Grátis, em fase de teste. 871 MB.</span></li>
+      <li class="cel"><a class="botao claro" href="https://github.com/Guizerax123/FpsFenix/releases/download/android/FpsFenix-Android.apk">Baixar para Android</a><span>Grátis, em beta. Cerca de 870 MB, para Android 10 ou mais novo.</span><a class="aqui" href="https://github.com/Guizerax123/FpsFenix/releases/download/android/FpsFenix-Android.apk">Tentar baixar aqui mesmo</a></li>
     </ul>
+    <div class="agora" id="agora-cel" role="status" hidden>
+      <h2>Depois de baixar</h2>
+      <ol>
+        <li>Espere o download terminar. No Wi-Fi ele não gasta seu pacote de dados.</li>
+        <li>Abra o arquivo <b>FpsFenix-Android.apk</b> na barra de notificações ou na pasta Downloads.</li>
+        <li>O Android vai pedir permissão, porque o jogo ainda não está na Play Store. Permita e toque em Instalar.</li>
+      </ol>
+      <p>Em celular Samsung, se a instalação for bloqueada, <a href="#android">veja como liberar</a>.</p>
+    </div>
+    <div class="agora" id="agora-pc" role="status" hidden>
+      <h2>Depois de baixar</h2>
+      <ol>
+        <li>Clique com o botão direito no arquivo e escolha Extrair tudo.</li>
+        <li>Abra o FpsFenix na pasta extraída.</li>
+        <li>O Windows pode mostrar um aviso, porque o programa ainda não tem assinatura digital.</li>
+      </ol>
+    </div>
   </div>
   <img class="arma" src="img/ka47-fenix.webp?v=2" width="1446" height="526" alt="Rifle KA47 com a skin lendária Fênix, pintada com penas vermelhas e douradas">
 </div>
@@ -135,6 +153,7 @@
 </div></section>
 </main>
 
+<a class="grudado botao claro" href="https://github.com/Guizerax123/FpsFenix/releases/download/android/FpsFenix-Android.apk" hidden>Baixar para Android</a>
 <footer><div class="faixa">
   <p><strong>Fenix</strong> é a organização que desenvolve o FpsFenix.</p>
   <p><a href="privacidade.html">Política de privacidade</a>. Dúvidas e problemas: <a href="https://discord.gg/hVUhNYSJ3N">Discord</a> ou <a href="https://github.com/Guizerax123/FpsFenix/issues">página de suporte</a>.</p>
@@ -142,6 +161,18 @@
   <p>Epic Games e Unreal Engine são marcas da Epic Games, Inc. O FpsFenix usa serviços da Epic, mas não é um produto dela.</p>
 </div></footer>
 <script>
+{
+  // Baixar: depois do toque, a página mostra o que fazer com o arquivo.
+  const raiz=document.documentElement.classList,caixa=document.querySelector('.baixar'),cel=caixa.querySelector('.cel .botao');
+  document.querySelectorAll('a[href*="/releases/"]').forEach(a=>a.addEventListener('click',()=>{
+    if(a.href.startsWith('intent:'))return;const d=/\.apk/.test(a.href);document.getElementById('agora-cel').hidden=!d;document.getElementById('agora-pc').hidden=d;
+    document.getElementById(d?'agora-cel':'agora-pc').scrollIntoView({block:'center'})}));
+  // Dentro do Facebook ou do Instagram o arquivo pode não baixar: o botão abre o navegador do celular.
+  if(raiz.contains('droide')&&raiz.contains('dentro')){cel.textContent='Abrir no navegador';cel.href='intent://fpsfenix.com.br/#Intent;scheme=https;action=android.intent.action.VIEW;end'}
+  else if(raiz.contains('droide')){const g=document.querySelector('.grudado');new IntersectionObserver(e=>{g.hidden=e[0].isIntersecting}).observe(caixa)}
+  const m=document.getElementById('mandar'),link='https://fpsfenix.com.br/';
+  m.addEventListener('click',async()=>{try{if(navigator.share)await navigator.share({title:'FpsFenix',url:link});else{await navigator.clipboard.writeText(link);m.textContent='Link copiado'}}catch(e){}});
+}
 {
   // Brasas subindo na abertura. Paradas para quem pede menos movimento e quando a abertura sai da tela.
   const tela=document.getElementById('brasas'),c=tela.getContext('2d');
